@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — Question Bank | StudyBuddy</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --orange: #ff6b1a;
+        --orange-pale: #fff3ec;
+        --black: #0d0d0d;
+        --gray: #6b6b6b;
+        --gray-light: #e8e8e8;
+        --gray-pale: #f7f7f7;
+        --white: #fff;
+        --border: rgba(0, 0, 0, 0.09);
+        --radius: 16px;
+        --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: #f5f5f5;
+        color: var(--black);
+        min-height: 100vh;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2rem;
+        height: 64px;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      }
+      .logo {
+        font-family: Syne, sans-serif;
+        font-size: 1.3rem;
+        font-weight: 800;
+        text-decoration: none;
+        color: var(--black);
+      }
+      .logo span {
+        color: var(--orange);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+      }
+      .page-title {
+        font-family: Syne, sans-serif;
+        font-size: 1.7rem;
+        font-weight: 800;
+        margin-bottom: 0.3rem;
+      }
+      .page-sub {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 2rem;
+      }
+      .tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.75rem;
+        border-bottom: 2px solid var(--gray-light);
+      }
+      .tab {
+        padding: 0.6rem 1.4rem;
+        font-weight: 700;
+        font-size: 0.88rem;
+        cursor: pointer;
+        border: none;
+        background: none;
+        color: var(--gray);
+        border-bottom: 3px solid transparent;
+        margin-bottom: -2px;
+        transition: 0.2s;
+      }
+      .tab.active {
+        color: var(--orange);
+        border-bottom-color: var(--orange);
+      }
+      .tab-panel {
+        display: none;
+      }
+      .tab-panel.active {
+        display: block;
+      }
+      .card {
+        background: #fff;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.75rem;
+        margin-bottom: 1.5rem;
+        box-shadow: var(--shadow);
+      }
+      .card-title {
+        font-family: Syne, sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .card-title::before {
+        content: "";
+        width: 4px;
+        height: 16px;
+        background: var(--orange);
+        border-radius: 2px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .form-group.full {
+        grid-column: 1/-1;
+      }
+      label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--gray);
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 0.6rem 0.9rem;
+        border: 1.5px solid var(--gray-light);
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        background: #fff;
+        transition: 0.2s;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px rgba(255, 107, 26, 0.1);
+      }
+      textarea {
+        min-height: 80px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.6rem 1.4rem;
+        border: none;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .btn-primary {
+        background: var(--orange);
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(255, 107, 26, 0.3);
+      }
+      .btn-primary:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+      .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .btn-ghost {
+        background: #fff;
+        border: 1.5px solid var(--gray-light);
+        color: var(--gray);
+      }
+      .btn-ghost:hover {
+        border-color: var(--orange);
+        color: var(--orange);
+      }
+      .btn-danger {
+        background: #fef2f2;
+        border: 1.5px solid #fca5a5;
+        color: #991b1b;
+      }
+      .btn-danger:hover {
+        background: #fee2e2;
+      }
+      .btn-sm {
+        padding: 0.35rem 0.9rem;
+        font-size: 0.8rem;
+      }
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .stat-card {
+        background: #fff;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        text-align: center;
+      }
+      .stat-num {
+        font-family: Syne, sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--orange);
+        line-height: 1;
+      }
+      .stat-lbl {
+        font-size: 0.75rem;
+        color: var(--gray);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 0.3rem;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        border-radius: var(--radius);
+        border: 1.5px solid var(--border);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        font-size: 0.85rem;
+      }
+      th {
+        background: var(--gray-pale);
+        padding: 0.75rem 1rem;
+        text-align: left;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--gray);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      td {
+        padding: 0.8rem 1rem;
+        border-top: 1px solid var(--border);
+        vertical-align: top;
+      }
+      tr:hover td {
+        background: var(--orange-pale);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+      .badge-easy {
+        background: #f0fdf4;
+        color: #166534;
+      }
+      .badge-medium {
+        background: #fef9c3;
+        color: #854d0e;
+      }
+      .badge-hard {
+        background: #fef2f2;
+        color: #991b1b;
+      }
+      .correct-badge {
+        background: var(--orange-pale);
+        color: var(--orange);
+        padding: 0.15rem 0.55rem;
+        border-radius: 6px;
+        font-weight: 800;
+        font-size: 0.85rem;
+      }
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+        align-items: flex-end;
+      }
+      .pagination {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        justify-content: flex-end;
+      }
+      .page-info {
+        font-size: 0.85rem;
+        color: var(--gray);
+        margin-right: 0.5rem;
+      }
+      #toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .t {
+        padding: 0.75rem 1.25rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        animation: tIn 0.3s ease;
+        box-shadow: var(--shadow);
+      }
+      .t-success {
+        background: var(--black);
+        color: #4ade80;
+      }
+      .t-error {
+        background: var(--black);
+        color: #f87171;
+      }
+      .t-info {
+        background: var(--orange);
+        color: #fff;
+      }
+      @keyframes tIn {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .empty {
+        text-align: center;
+        padding: 3rem;
+        color: var(--gray);
+      }
+      .empty-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.75rem;
+      }
+      @media (max-width: 768px) {
+        .stats-row {
+          grid-template-columns: 1fr 1fr;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="dashboard.html" class="logo"
+        >Study<span>Buddy</span>
+        <span style="font-size: 0.8rem; font-weight: 600; color: var(--gray)"
+          >Admin</span
+        ></a
+      >
+      <div class="nav-right">
+        <a href="dashboard.html" class="btn btn-ghost btn-sm">← Back to App</a>
+        <button class="btn btn-danger btn-sm" onclick="doLogout()">
+          Logout
+        </button>
+      </div>
+    </nav>
+
+    <div class="page">
+      <div class="page-title">📚 Question Bank Manager</div>
+      <div class="page-sub">
+        Add, view, and manage manual questions. Every quiz always mixes these
+        with AI-generated ones.
+      </div>
+
+      <!-- STATS ROW -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="statTotal">—</div>
+          <div class="stat-lbl">Total Questions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statClasses">—</div>
+          <div class="stat-lbl">Classes Covered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statSubjects">—</div>
+          <div class="stat-lbl">Subjects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statLangs">—</div>
+          <div class="stat-lbl">Languages</div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab active" data-tab="add">➕ Add Question</button>
+        <button class="tab" data-tab="browse">📋 Browse Questions</button>
+        <button class="tab" data-tab="bulk">📥 Bulk Add (JSON)</button>
+      </div>
+
+      <!-- TAB: ADD -->
+      <div class="tab-panel active" id="tab-add">
+        <div class="card">
+          <div class="card-title">Add a New Question</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Class</label>
+              <select id="f-class">
+                <option value="1">Class 1</option>
+                <option value="2">Class 2</option>
+                <option value="3">Class 3</option>
+                <option value="4">Class 4</option>
+                <option value="5" selected>Class 5</option>
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8">Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select id="f-subject" onchange="updateTopics()">
+                <option>Mathematics</option>
+                <option>Science</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Biology</option>
+                <option>English</option>
+                <option>History</option>
+                <option>Geography</option>
+                <option>Social Studies</option>
+                <option>General Knowledge</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Topic</label>
+              <select id="f-topic"></select>
+            </div>
+            <div class="form-group">
+              <label>Language</label>
+              <select id="f-lang">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="ta">Tamil</option>
+                <option value="te">Telugu</option>
+                <option value="bn">Bengali</option>
+                <option value="mr">Marathi</option>
+                <option value="gu">Gujarati</option>
+                <option value="kn">Kannada</option>
+                <option value="ml">Malayalam</option>
+                <option value="pa">Punjabi</option>
+                <option value="ur">Urdu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Difficulty</label>
+              <select id="f-diff">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Question Text</label>
+              <textarea
+                id="f-question"
+                placeholder="Type the question here..."
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label>Option A</label
+              ><input type="text" id="f-a" placeholder="First option" />
+            </div>
+            <div class="form-group">
+              <label>Option B</label
+              ><input type="text" id="f-b" placeholder="Second option" />
+            </div>
+            <div class="form-group">
+              <label>Option C</label
+              ><input type="text" id="f-c" placeholder="Third option" />
+            </div>
+            <div class="form-group">
+              <label>Option D</label
+              ><input type="text" id="f-d" placeholder="Fourth option" />
+            </div>
+            <div class="form-group">
+              <label>Correct Answer</label>
+              <select id="f-correct">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Explanation</label>
+              <textarea
+                id="f-explanation"
+                placeholder="Explain why the answer is correct..."
+              ></textarea>
+            </div>
+          </div>
+          <div
+            style="
+              display: flex;
+              gap: 0.75rem;
+              margin-top: 1.25rem;
+              flex-wrap: wrap;
+            "
+          >
+            <button
+              class="btn btn-primary"
+              id="saveBtn"
+              onclick="saveQuestion()"
+            >
+              💾 Save Question
+            </button>
+            <button class="btn btn-ghost" onclick="clearForm()">✕ Clear</button>
+            <span
+              id="saveStatus"
+              style="align-self: center; font-size: 0.85rem; color: var(--gray)"
+            ></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: BROWSE -->
+      <div class="tab-panel" id="tab-browse">
+        <div class="card">
+          <div class="card-title">Browse & Delete Questions</div>
+          <div class="filter-row">
+            <div class="form-group">
+              <label>Class</label>
+              <select id="fl-class" onchange="loadQuestions()">
+                <option value="">All Classes</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input
+                type="text"
+                id="fl-subject"
+                placeholder="e.g. Physics"
+                onkeyup="debounceLoad()"
+              />
+            </div>
+            <div class="form-group">
+              <label>Topic</label>
+              <input
+                type="text"
+                id="fl-topic"
+                placeholder="e.g. Motion"
+                onkeyup="debounceLoad()"
+              />
+            </div>
+            <div class="form-group">
+              <label>Language</label>
+              <select id="fl-lang" onchange="loadQuestions()">
+                <option value="">All</option>
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="ta">Tamil</option>
+                <option value="te">Telugu</option>
+                <option value="bn">Bengali</option>
+                <option value="mr">Marathi</option>
+              </select>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="loadQuestions()">
+              🔍 Search
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Class</th>
+                  <th>Subject</th>
+                  <th>Topic</th>
+                  <th>Lang</th>
+                  <th>Question</th>
+                  <th>Answer</th>
+                  <th>Difficulty</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="qTable">
+                <tr>
+                  <td colspan="9" class="empty">Loading…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span class="page-info" id="pageInfo"></span>
+            <button
+              class="btn btn-ghost btn-sm"
+              id="prevBtn"
+              onclick="changePage(-1)"
+            >
+              ← Prev
+            </button>
+            <button
+              class="btn btn-ghost btn-sm"
+              id="nextBtn"
+              onclick="changePage(1)"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: BULK -->
+      <div class="tab-panel" id="tab-bulk">
+        <div class="card">
+          <div class="card-title">Bulk Add via JSON</div>
+          <p
+            style="
+              color: var(--gray);
+              font-size: 0.88rem;
+              margin-bottom: 1.25rem;
+              line-height: 1.6;
+            "
+          >
+            Paste a JSON array of question objects.
+          </p>
+          <div class="form-group" style="margin-bottom: 1rem">
+            <label>JSON Array</label>
+            <textarea
+              id="bulkJson"
+              style="
+                min-height: 220px;
+                font-family: monospace;
+                font-size: 0.82rem;
+              "
+              placeholder="[{ ... }]"
+            ></textarea>
+          </div>
+          <div
+            style="
+              display: flex;
+              gap: 0.75rem;
+              align-items: center;
+              flex-wrap: wrap;
+            "
+          >
+            <button class="btn btn-primary" onclick="bulkAdd()">
+              📥 Add All Questions
+            </button>
+            <span
+              id="bulkStatus"
+              style="font-size: 0.85rem; color: var(--gray)"
+            ></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Template — Copy & Fill In</div>
+          <pre
+            id="template"
+            style="
+              background: var(--gray-pale);
+              padding: 1.25rem;
+              border-radius: 10px;
+              font-size: 0.8rem;
+              overflow-x: auto;
+              line-height: 1.7;
+              white-space: pre-wrap;
+            "
+          >
+[
+  {
+    "student_class": 5,
+    "subject": "Mathematics",
+    "topic": "Algebra",
+    "language": "en",
+    "question": "If 2x = 14, what is x?",
+    "option_a": "5",
+    "option_b": "6",
+    "option_c": "7",
+    "option_d": "8",
+    "correct_answer": "C",
+    "explanation": "Divide both sides by 2: x = 14 / 2 = 7.",
+    "difficulty": "easy"
+  }
+]</pre
+          >
+          <button
+            class="btn btn-ghost btn-sm"
+            style="margin-top: 0.75rem"
+            onclick="copyTemplate()"
+          >
+            📋 Copy Template
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script>
+      // ====================== CONFIG ======================
+      const API = (() => {
+        const { protocol, port, pathname } = window.location;
+        if (protocol === "file:") return "http://127.0.0.1:8000";
+        if (pathname.startsWith("/app") && (port === "8000" || port === ""))
+          return "";
+        return "http://127.0.0.1:8000";
+      })();
+
+      const token = () => localStorage.getItem("token") || "";
+      const authHeader = () => ({
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token()}`,
+      });
+
+      // ====================== TOAST ======================
+      function toast(msg, type = "info") {
+        const container = document.getElementById("toast");
+        const t = document.createElement("div");
+        t.className = `t t-${type}`;
+        t.textContent = msg;
+        container.appendChild(t);
+
+        setTimeout(() => {
+          t.style.opacity = "0";
+          setTimeout(() => t.remove(), 300);
+        }, 3200);
+      }
+
+      // ====================== AUTH ======================
+      if (!token()) {
+        window.location.href = "login.html";
+      }
+
+      function doLogout() {
+        localStorage.clear();
+        window.location.href = "login.html";
+      }
+
+      // ====================== TABS ======================
+      function switchTab(tabName) {
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-panel")
+          .forEach((p) => p.classList.remove("active"));
+
+        document
+          .querySelector(`.tab[data-tab="${tabName}"]`)
+          .classList.add("active");
+        document.getElementById(`tab-${tabName}`).classList.add("active");
+
+        if (tabName === "browse") {
+          loadQuestions();
+        }
+      }
+
+      // Attach tab clicks
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+      });
+
+      // ====================== TOPICS ======================
+      const TOPICS = {
+        Mathematics: [
+          "Numbers",
+          "Shapes",
+          "Multiplication",
+          "Division",
+          "Fractions",
+          "Algebra",
+          "Ratio",
+        ],
+        Science: [
+          "Photosynthesis",
+          "Human Body",
+          "Animals",
+          "Plants",
+          "Weather",
+          "Matter",
+        ],
+        Physics: [
+          "Motion",
+          "Work Energy",
+          "Optics",
+          "Electricity",
+          "Magnetism",
+          "Sound",
+        ],
+        Chemistry: ["Periodic Table", "Bonding", "Reactions", "Acids Bases"],
+        Biology: ["Genetics", "Photosynthesis", "Human Body", "Ecosystems"],
+        English: ["Alphabet", "Grammar", "Vocabulary", "Comprehension"],
+        History: ["Ancient", "Medieval", "Modern", "Freedom Movement"],
+        Geography: ["Maps", "Climate", "Earth", "India"],
+        "Social Studies": ["Maps", "Civics", "Indian Constitution"],
+        "General Knowledge": ["Mixed", "Current Affairs", "Science Facts"],
+      };
+
+      function updateTopics() {
+        const subject = document.getElementById("f-subject").value;
+        const topicSelect = document.getElementById("f-topic");
+        const topics = TOPICS[subject] || ["General"];
+
+        topicSelect.innerHTML = topics
+          .map((t) => `<option value="${t}">${t}</option>`)
+          .join("");
+      }
+
+      // ====================== ESCAPE HTML ======================
+      function escHtml(str) {
+        const div = document.createElement("div");
+        div.textContent = str || "";
+        return div.innerHTML;
+      }
+
+      // ====================== STATS ======================
+      async function loadStats() {
+        try {
+          const res = await fetch(`${API}/admin/questions/stats`, {
+            headers: authHeader(),
+          });
+          if (!res.ok) throw new Error("Failed to load stats");
+          const data = await res.json();
+
+          document.getElementById("statTotal").textContent =
+            data.total_questions || 0;
+          const classes = new Set(data.breakdown?.map((b) => b.class) || []);
+          const subjects = new Set(data.breakdown?.map((b) => b.subject) || []);
+          const langs = new Set(data.breakdown?.map((b) => b.language) || []);
+
+          document.getElementById("statClasses").textContent = classes.size;
+          document.getElementById("statSubjects").textContent = subjects.size;
+          document.getElementById("statLangs").textContent = langs.size;
+        } catch (e) {
+          console.error("Stats load error:", e);
+        }
+      }
+
+      // ====================== SAVE QUESTION ======================
+      async function saveQuestion() {
+        const question = document.getElementById("f-question").value.trim();
+        const a = document.getElementById("f-a").value.trim();
+        const b = document.getElementById("f-b").value.trim();
+        const c = document.getElementById("f-c").value.trim();
+        const d = document.getElementById("f-d").value.trim();
+        const explanation = document
+          .getElementById("f-explanation")
+          .value.trim();
+
+        if (!question || !a || !b || !c || !d || !explanation) {
+          toast("Please fill in all fields!", "error");
+          return;
+        }
+
+        const payload = {
+          student_class: parseInt(document.getElementById("f-class").value),
+          subject: document.getElementById("f-subject").value,
+          topic: document.getElementById("f-topic").value,
+          language: document.getElementById("f-lang").value,
+          difficulty: document.getElementById("f-diff").value,
+          question,
+          option_a: a,
+          option_b: b,
+          option_c: c,
+          option_d: d,
+          correct_answer: document.getElementById("f-correct").value,
+          explanation,
+        };
+
+        const btn = document.getElementById("saveBtn");
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Saving…";
+
+        try {
+          const res = await fetch(`${API}/admin/questions`, {
+            method: "POST",
+            headers: authHeader(),
+            body: JSON.stringify(payload),
+          });
+
+          const data = await res.json();
+          if (res.ok) {
+            toast(`✅ Question saved! ID: ${data.id}`, "success");
+            clearForm();
+            loadStats();
+          } else {
+            toast(data.detail || "Failed to save question", "error");
+          }
+        } catch (e) {
+          toast("Network error. Is the backend running?", "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
+      }
+
+      function clearForm() {
+        document.getElementById("f-question").value = "";
+        document.getElementById("f-a").value = "";
+        document.getElementById("f-b").value = "";
+        document.getElementById("f-c").value = "";
+        document.getElementById("f-d").value = "";
+        document.getElementById("f-explanation").value = "";
+      }
+
+      // ====================== BROWSE QUESTIONS ======================
+      let currentPage = 1;
+      let debounceTimer = null;
+
+      function debounceLoad() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          currentPage = 1;
+          loadQuestions();
+        }, 500);
+      }
+
+      function changePage(dir) {
+        currentPage = Math.max(1, currentPage + dir);
+        loadQuestions();
+      }
+
+      async function loadQuestions() {
+        const tbody = document.getElementById("qTable");
+        tbody.innerHTML = `<tr><td colspan="9" class="empty">Loading…</td></tr>`;
+
+        const cls = document.getElementById("fl-class").value;
+        const subj = document.getElementById("fl-subject").value.trim();
+        const topic = document.getElementById("fl-topic").value.trim();
+        const lang = document.getElementById("fl-lang").value;
+
+        let url = `${API}/admin/questions?page=${currentPage}&page_size=30`;
+        if (cls) url += `&student_class=${cls}`;
+        if (subj) url += `&subject=${encodeURIComponent(subj)}`;
+        if (topic) url += `&topic=${encodeURIComponent(topic)}`;
+        if (lang) url += `&language=${lang}`;
+
+        try {
+          const res = await fetch(url, { headers: authHeader() });
+          const data = await res.json();
+          const questions = data.questions || [];
+
+          if (!questions.length) {
+            tbody.innerHTML = `<tr><td colspan="9"><div class="empty"><div class="empty-icon">🔍</div>No questions found.</div></td></tr>`;
+          } else {
+            tbody.innerHTML = questions
+              .map(
+                (q) => `
+              <tr>
+                <td><code style="font-size:0.8rem">${q.id}</code></td>
+                <td><strong>${q.class || q.student_class}</strong></td>
+                <td>${escHtml(q.subject)}</td>
+                <td>${escHtml(q.topic)}</td>
+                <td><span class="badge" style="background:var(--orange-pale);color:var(--orange)">${q.language}</span></td>
+                <td style="max-width:280px">${escHtml(q.question)}</td>
+                <td><span class="correct-badge">${q.correct_answer}: ${escHtml(q[`option_${q.correct_answer.toLowerCase()}`])}</span></td>
+                <td><span class="badge badge-${q.difficulty}">${q.difficulty}</span></td>
+                <td><button class="btn btn-danger btn-sm" onclick="deleteQ(${q.id})">🗑 Delete</button></td>
+              </tr>
+            `,
+              )
+              .join("");
+          }
+
+          const total = data.total || 0;
+          const totalPages = Math.ceil(total / 30);
+          document.getElementById("pageInfo").textContent =
+            `${total} questions | Page ${currentPage}/${totalPages || 1}`;
+          document.getElementById("prevBtn").disabled = currentPage <= 1;
+          document.getElementById("nextBtn").disabled =
+            currentPage >= totalPages;
+        } catch (e) {
+          console.error(e);
+          tbody.innerHTML = `<tr><td colspan="9" class="empty">Error loading questions. Check backend.</td></tr>`;
+        }
+      }
+
+      async function deleteQ(id) {
+        if (!confirm(`Delete question #${id}?`)) return;
+        try {
+          const res = await fetch(`${API}/admin/questions/${id}`, {
+            method: "DELETE",
+            headers: authHeader(),
+          });
+          if (res.ok) {
+            toast("Question deactivated successfully", "success");
+            loadQuestions();
+            loadStats();
+          } else {
+            toast("Failed to delete question", "error");
+          }
+        } catch (e) {
+          toast("Network error", "error");
+        }
+      }
+
+      // ====================== BULK ADD ======================
+      async function bulkAdd() {
+        const raw = document.getElementById("bulkJson").value.trim();
+        if (!raw) {
+          toast("Please paste JSON data", "error");
+          return;
+        }
+
+        let questions;
+        try {
+          questions = JSON.parse(raw);
+        } catch (e) {
+          toast("Invalid JSON format: " + e.message, "error");
+          return;
+        }
+
+        if (!Array.isArray(questions) || questions.length === 0) {
+          toast("JSON must be a non-empty array", "error");
+          return;
+        }
+
+        const statusEl = document.getElementById("bulkStatus");
+        statusEl.textContent = `Adding ${questions.length} questions...`;
+
+        let success = 0,
+          failed = 0;
+
+        for (const q of questions) {
+          try {
+            const res = await fetch(`${API}/admin/questions`, {
+              method: "POST",
+              headers: authHeader(),
+              body: JSON.stringify(q),
+            });
+            if (res.ok) success++;
+            else failed++;
+          } catch {
+            failed++;
+          }
+        }
+
+        statusEl.textContent = `Done: ${success} added, ${failed} failed`;
+        toast(`✅ ${success} questions added successfully`, "success");
+        loadStats();
+      }
+
+      function copyTemplate() {
+        const text = document.getElementById("template").textContent;
+        navigator.clipboard.writeText(text.trim()).then(() => {
+          toast("Template copied to clipboard!", "success");
+        });
+      }
+
+      // ====================== INITIALIZE ======================
+      window.onload = () => {
+        updateTopics(); // Populate topics on load
+        loadStats(); // Load statistics
+        // First tab is already active
+      };
+    </script>
+  </body>
+</html>
+

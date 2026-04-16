@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register — StudyBuddy</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .auth-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+        position: relative;
+        z-index: 1;
+      }
+      .auth-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 920px;
+        width: 100%;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.12);
+        animation: slideUp 0.5s var(--ease);
+        border: 1.5px solid var(--border);
+      }
+      .auth-left {
+        background: var(--black);
+        padding: 3rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .auth-left::before {
+        content: "";
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        border: 60px solid rgba(255, 107, 26, 0.1);
+        left: -120px;
+        bottom: -120px;
+      }
+      .auth-left::after {
+        content: "";
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 40px solid rgba(255, 107, 26, 0.06);
+        left: 80px;
+        top: -80px;
+      }
+      .auth-brand {
+        font-family: "Syne", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+      }
+      .auth-brand span {
+        color: var(--orange);
+      }
+      .auth-left > p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 1;
+      }
+      .steps {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        position: relative;
+        z-index: 1;
+      }
+      .step {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+      }
+      .step-num {
+        width: 30px;
+        height: 30px;
+        background: var(--orange);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        flex-shrink: 0;
+        margin-top: 2px;
+        box-shadow: 0 4px 12px rgba(255, 107, 26, 0.35);
+      }
+      .step-body {
+        font-size: 0.87rem;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.5;
+      }
+      .step-body strong {
+        color: white;
+        display: block;
+        margin-bottom: 0.1rem;
+      }
+      .auth-right {
+        background: var(--white);
+        padding: 2.5rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .auth-right h2 {
+        font-size: 1.8rem;
+        margin-bottom: 0.3rem;
+      }
+      .auth-right .sub {
+        color: var(--gray);
+        font-size: 0.88rem;
+        margin-bottom: 1.5rem;
+      }
+      .grid-2-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 1rem;
+      }
+      .auth-foot {
+        margin-top: 1.25rem;
+        text-align: center;
+        font-size: 0.86rem;
+        color: var(--gray);
+      }
+      .auth-foot a {
+        color: var(--orange);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .auth-foot a:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 650px) {
+        .auth-wrap {
+          grid-template-columns: 1fr;
+        }
+        .auth-left {
+          display: none;
+        }
+        .grid-2-form {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="logo" aria-label="StudyBuddy home">
+        <span class="logo-mark" aria-hidden="true"
+          ><img
+            src="images/studybuddy-mark.svg"
+            width="42"
+            height="42"
+            alt=""
+        /></span>
+        <span class="logo-text"
+          >Study<span class="logo-accent">Buddy</span></span
+        >
+      </a>
+      <div class="nav-links">
+        <a href="login.html" class="btn btn-ghost btn-sm" data-i18n="nav.login"
+          >Login</a
+        >
+      </div>
+    </nav>
+    <div class="auth-page">
+      <div class="auth-wrap">
+        <div class="auth-left">
+          <div class="auth-brand">
+            <span class="logo-mark" aria-hidden="true"
+              ><img
+                src="images/studybuddy-mark.svg"
+                width="38"
+                height="38"
+                alt=""
+            /></span>
+            <span class="logo-text"
+              >Join <span class="logo-accent">StudyBuddy</span></span
+            >
+          </div>
+          <p>
+            Start your learning journey today. Free, fast, and works in your
+            language!
+          </p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <strong>Create your account</strong>Fill in your name, class and
+                language
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <strong>Take quizzes</strong>Test yourself on any subject and
+                topic
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <strong>Track progress</strong>See your weak areas and improve
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <strong>Listen to answers</strong>Voice output in your language
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="auth-right">
+          <h2 data-i18n="reg.title">Create Account 🎓</h2>
+          <p class="sub" data-i18n="reg.sub">
+            Join thousands of students learning smarter
+          </p>
+          <div class="grid-2-form">
+            <div class="form-group">
+              <label>Full Name</label
+              ><input type="text" id="name" placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label>Username</label
+              ><input type="text" id="username" placeholder="Choose username" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label
+            ><input
+              type="password"
+              id="password"
+              placeholder="Min 6 characters"
+            />
+          </div>
+          <div class="grid-2-form">
+            <div class="form-group">
+              <label data-i18n="reg.lbl_class">Your Class</label>
+              <select id="student_class">
+                <option value="1">Class 1</option>
+                <option value="2">Class 2</option>
+                <option value="3">Class 3</option>
+                <option value="4">Class 4</option>
+                <option value="5" selected>Class 5</option>
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8">Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="reg.lbl_lang">Language</label>
+              <select id="preferred_language">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="ta">Tamil</option>
+                <option value="te">Telugu</option>
+                <option value="bn">Bengali</option>
+                <option value="mr">Marathi</option>
+                <option value="gu">Gujarati</option>
+                <option value="kn">Kannada</option>
+                <option value="ml">Malayalam</option>
+                <option value="pa">Punjabi</option>
+                <option value="ur">Urdu</option>
+                <option value="or">Odia</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>District (optional)</label
+            ><input
+              type="text"
+              id="district"
+              placeholder="Your district / city"
+            />
+          </div>
+          <button
+            class="btn btn-primary btn-full"
+            id="registerBtn"
+            onclick="handleRegister()"
+          >
+            <span data-i18n="reg.btn">Create Account →</span>
+          </button>
+          <div class="auth-foot">
+            <span data-i18n="reg.have_acct">Already have an account?</span>
+            <a href="login.html" data-i18n="reg.login_link">Login here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

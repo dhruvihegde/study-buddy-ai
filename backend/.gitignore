@@ -1,0 +1,31 @@
+# ============================================================
+#   .gitignore — files that will NOT be uploaded to GitHub
+# ============================================================
+
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables (NEVER upload this!)
+.env
+
+# Database
+*.db
+study_buddy.db
+
+# Build files
+*.egg-info/
+dist/
+build/
+
+# VS Code settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

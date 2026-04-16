@@ -1,0 +1,33 @@
+# ============================================================
+#   MULTILINGUAL AI STUDY BUDDY — Python Dependencies
+#   Install: pip install -r requirements.txt
+# ============================================================
+
+# Web Framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Google Gemini AI
+google-genai
+
+# Translation
+deep-translator
+
+# Text to Speech
+gTTS
+
+# Database
+sqlalchemy
+psycopg2-binary
+
+# Authentication (bcrypt 5.x breaks passlib — pin 4.0.x)
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt==4.0.1
+
+# Environment
+python-dotenv
+
+# Validation
+pydantic

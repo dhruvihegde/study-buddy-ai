@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyBuddy — Learn in Your Language</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 5rem 1.5rem 4rem;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--orange-pale);
+        border: 1.5px solid var(--border-orange);
+        border-radius: var(--radius-full);
+        padding: 0.4rem 1.2rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--orange);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        margin-bottom: 1.75rem;
+        animation: slideUp 0.5s var(--ease);
+      }
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--orange);
+        animation: pulse 2s infinite;
+        display: inline-block;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 6vw, 5rem);
+        font-weight: 800;
+        line-height: 1.08;
+        margin-bottom: 1.25rem;
+        animation: slideUp 0.6s var(--ease);
+        letter-spacing: -0.03em;
+      }
+      .highlight {
+        color: var(--orange);
+        position: relative;
+        display: inline-block;
+      }
+      .highlight::after {
+        content: "";
+        position: absolute;
+        bottom: 4px;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: rgba(255, 107, 26, 0.15);
+        border-radius: 3px;
+        z-index: -1;
+      }
+      .hero-sub {
+        font-size: 1.1rem;
+        color: var(--gray);
+        max-width: 520px;
+        margin: 0 auto 2.75rem;
+        line-height: 1.7;
+        animation: slideUp 0.7s var(--ease);
+      }
+      .hero-cta {
+        display: flex;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 4rem;
+        animation: slideUp 0.8s var(--ease);
+      }
+      .lang-section {
+        animation: slideUp 0.9s var(--ease);
+      }
+      .lang-section h3 {
+        font-size: 0.8rem;
+        color: var(--gray);
+        margin-bottom: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .lang-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+        max-width: 600px;
+      }
+      .lang-btn {
+        padding: 0.45rem 1.1rem;
+        background: var(--white);
+        border: 1.5px solid var(--gray-light);
+        border-radius: var(--radius-full);
+        color: var(--gray);
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      .lang-btn:hover {
+        border-color: var(--orange);
+        color: var(--orange);
+        background: var(--orange-pale);
+        transform: translateY(-2px);
+      }
+      .lang-btn.active {
+        background: var(--orange);
+        border-color: var(--orange);
+        color: white;
+        box-shadow: 0 4px 14px rgba(255, 107, 26, 0.3);
+      }
+      .stats-strip {
+        background: var(--black);
+        padding: 2.5rem 1.5rem;
+        position: relative;
+        z-index: 1;
+      }
+      .stats-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Syne", sans-serif;
+        font-size: 2.4rem;
+        font-weight: 800;
+        color: var(--orange);
+        line-height: 1;
+        margin-bottom: 0.3rem;
+      }
+      .stat-lbl {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .features {
+        padding: 6rem 1.5rem;
+        position: relative;
+        z-index: 1;
+      }
+      .features-hdr {
+        text-align: center;
+        margin-bottom: 3.5rem;
+      }
+      .features-hdr h2 {
+        font-size: 2.2rem;
+        margin-bottom: 0.7rem;
+      }
+      .features-hdr p {
+        color: var(--gray);
+      }
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.25rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .feature-card {
+        background: var(--white);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 2rem 1.5rem;
+        text-align: center;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--orange), var(--orange-light));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s var(--ease);
+      }
+      .feature-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--border-orange);
+        box-shadow: var(--shadow-orange);
+      }
+      .feature-card:hover::before {
+        transform: scaleX(1);
+      }
+      .f-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: var(--radius-lg);
+        background: var(--orange-pale);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.7rem;
+        margin: 0 auto 1.2rem;
+        transition: var(--transition);
+      }
+      .feature-card:hover .f-icon {
+        background: var(--orange);
+        transform: scale(1.1) rotate(-6deg);
+      }
+      .feature-card h3 {
+        font-size: 1.05rem;
+        margin-bottom: 0.5rem;
+      }
+      .feature-card p {
+        color: var(--gray);
+        font-size: 0.87rem;
+        line-height: 1.65;
+      }
+      footer {
+        text-align: center;
+        padding: 2rem 1rem;
+        border-top: 1px solid var(--border);
+        color: var(--gray);
+        font-size: 0.85rem;
+        position: relative;
+        z-index: 1;
+      }
+      @media (max-width: 600px) {
+        .stats-inner {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .hero-cta {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="logo" aria-label="StudyBuddy home">
+        <span class="logo-mark" aria-hidden="true"
+          ><img
+            src="images/studybuddy-mark.svg"
+            width="42"
+            height="42"
+            alt=""
+        /></span>
+        <span class="logo-text"
+          >Study<span class="logo-accent">Buddy</span></span
+        >
+      </a>
+      <div class="nav-links">
+        <a href="login.html" data-i18n="nav.login">Login</a>
+        <a
+          href="register.html"
+          class="btn btn-primary btn-sm"
+          data-i18n="nav.get_started"
+          >Get Started →</a
+        >
+      </div>
+    </nav>
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span data-i18n="index.eyebrow">Free for Every Student</span>
+      </div>
+      <h1>
+        <span data-i18n="index.h1a">Learn Anything</span><br />in Your
+        <span class="highlight"
+          ><span data-i18n="index.h1b">Own Language</span></span
+        >
+      </h1>
+      <p class="hero-sub">
+        <span data-i18n="index.sub"
+          >Quizzes, progress tracking, and voice answers — all in Hindi, Tamil,
+          Telugu and 9 more Indian languages.</span
+        >
+      </p>
+      <div class="hero-cta">
+        <a href="register.html" class="btn btn-primary btn-lg"
+          ><span data-i18n="index.cta_start">🚀 Start Learning Free</span></a
+        >
+        <a href="login.html" class="btn btn-ghost btn-lg"
+          ><span data-i18n="index.cta_login">Login to Continue</span></a
+        >
+      </div>
+      <div class="lang-section">
+        <h3 data-i18n="index.pick_lang">🌐 Pick your language</h3>
+        <div class="lang-grid" id="langGrid"></div>
+      </div>
+    </section>
+    <div class="stats-strip">
+      <div class="stats-inner">
+        <div>
+          <div class="stat-num">12+</div>
+          <div class="stat-lbl" data-i18n="index.stat_langs">Languages</div>
+        </div>
+        <div>
+          <div class="stat-num">10</div>
+          <div class="stat-lbl" data-i18n="index.stat_class">Classes</div>
+        </div>
+        <div>
+          <div class="stat-num">6+</div>
+          <div class="stat-lbl" data-i18n="index.stat_subj">Subjects</div>
+        </div>
+        <div>
+          <div class="stat-num">24/7</div>
+          <div class="stat-lbl" data-i18n="index.stat_ai">AI Available</div>
+        </div>
+      </div>
+    </div>
+    <section class="features">
+      <div class="features-hdr">
+        <h2 data-i18n="index.feat_title">Everything You Need to Excel</h2>
+        <p data-i18n="index.feat_sub">
+          Built specially for rural students across India
+        </p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="f-icon">📝</div>
+          <h3 data-i18n="index.f1_title">Smart Quizzes</h3>
+          <p>
+            <span data-i18n="index.f1_desc"
+              >Auto-generated MCQ quizzes on any topic with instant scoring and
+              explanations.</span
+            >
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🔊</div>
+          <h3 data-i18n="index.f2_title">Voice Answers</h3>
+          <p>
+            <span data-i18n="index.f2_desc"
+              >Listen to AI answers read aloud in your regional language.
+              Perfect for all learners.</span
+            >
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">📊</div>
+          <h3 data-i18n="index.f3_title">Progress Tracking</h3>
+          <p>
+            <span data-i18n="index.f3_desc"
+              >See your strengths, weak areas, and quiz scores in one clean
+              dashboard.</span
+            >
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🌐</div>
+          <h3 data-i18n="index.f4_title">12 Languages</h3>
+          <p>
+            Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam
+            & more.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">📚</div>
+          <h3 data-i18n="index.f5_title">NCERT Aligned</h3>
+          <p>
+            <span data-i18n="index.f5_desc"
+              >Designed for Class 1–10 following India\'s national curriculum
+              standards.</span
+            >
+          </p>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <p data-i18n="index.footer">
+        StudyBuddy — Made with care for rural students across India
+      </p>
+    </footer>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/lang.js"></script>
+    <script>
+      if (localStorage.getItem("token"))
+        window.location.href = "dashboard.html";
+      const languages = [
+        { code: "en", name: "🇬🇧 English" },
+        { code: "hi", name: "🇮🇳 Hindi" },
+        { code: "ta", name: "Tamil" },
+        { code: "te", name: "Telugu" },
+        { code: "bn", name: "Bengali" },
+        { code: "mr", name: "Marathi" },
+        { code: "gu", name: "Gujarati" },
+        { code: "kn", name: "Kannada" },
+        { code: "ml", name: "Malayalam" },
+        { code: "pa", name: "Punjabi" },
+        { code: "ur", name: "Urdu" },
+        { code: "or", name: "Odia" },
+      ];
+      const grid = document.getElementById("langGrid");
+      languages.forEach((lang) => {
+        const btn = document.createElement("button");
+        btn.className = "lang-btn";
+        btn.textContent = lang.name;
+        btn.onclick = () => {
+          document
+            .querySelectorAll(".lang-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          localStorage.setItem("preferred_language", lang.code);
+          showToast(`Language set to ${lang.name}!`, "success");
+        };
+        grid.appendChild(btn);
+      });
+      const saved = localStorage.getItem("preferred_language");
+      if (saved) {
+        const idx = languages.findIndex((l) => l.code === saved);
+        if (idx > -1) grid.children[idx]?.classList.add("active");
+      }
+    </script>
+  </body>
+</html>

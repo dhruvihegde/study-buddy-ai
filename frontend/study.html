@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Tutor — StudyBuddy</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .study-wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+      }
+      .study-hero {
+        background: var(--black);
+        color: #fff;
+        border-radius: var(--radius-xl);
+        padding: 2rem 2.25rem;
+        margin-bottom: 1.75rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .study-hero::before {
+        content: "";
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        border: 50px solid rgba(255, 107, 26, 0.08);
+        right: -80px;
+        top: -80px;
+      }
+      .study-hero h1 {
+        font-family: Syne, sans-serif;
+        font-size: 1.65rem;
+        font-weight: 800;
+        margin-bottom: 0.35rem;
+        position: relative;
+        z-index: 1;
+      }
+      .study-hero p {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.92rem;
+        max-width: 520px;
+        position: relative;
+        z-index: 1;
+      }
+      .study-panel {
+        background: var(--white);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 1.5rem 1.5rem 1.75rem;
+        margin-bottom: 1.5rem;
+      }
+      .study-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      @media (max-width: 640px) {
+        .study-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .study-panel label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--gray);
+        margin-bottom: 0.35rem;
+      }
+      .study-panel select,
+      .study-panel textarea {
+        width: 100%;
+        font-family: inherit;
+        font-size: 0.95rem;
+        border: 1.5px solid var(--gray-light);
+        border-radius: var(--radius-md);
+        padding: 0.65rem 0.85rem;
+        background: var(--white);
+      }
+      .study-panel textarea {
+        min-height: 120px;
+        resize: vertical;
+        line-height: 1.55;
+      }
+      .study-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1rem;
+      }
+      .answer-box {
+        background: var(--gray-pale);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.25rem 1.35rem;
+        min-height: 100px;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .answer-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+      .history-card {
+        max-height: 320px;
+        overflow-y: auto;
+      }
+      .hist-row {
+        padding: 0.85rem 0;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .hist-row:hover {
+        background: var(--orange-pale);
+        margin: 0 -0.5rem;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        border-radius: var(--radius-md);
+      }
+      .hist-row:last-child {
+        border-bottom: none;
+      }
+      .hist-q {
+        font-weight: 700;
+        font-size: 0.88rem;
+        margin-bottom: 0.25rem;
+        color: var(--black);
+      }
+      .hist-meta {
+        font-size: 0.72rem;
+        color: var(--gray);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="dashboard.html" class="logo" aria-label="StudyBuddy home">
+        <span class="logo-mark" aria-hidden="true"
+          ><img src="images/studybuddy-mark.svg" width="42" height="42" alt=""
+        /></span>
+        <span class="logo-text"
+          >Study<span class="logo-accent">Buddy</span></span
+        >
+      </a>
+      <div class="nav-links">
+        <a href="dashboard.html" data-i18n="nav.home">Home</a>
+        <a href="study.html" class="active" data-i18n="nav.study">AI Tutor</a>
+        <a href="quiz.html" data-i18n="nav.quiz">Quiz</a>
+        <a href="progress.html" data-i18n="nav.progress">Progress</a>
+        <button class="btn btn-black btn-sm" onclick="logout()">
+          <span data-i18n="nav.logout">Logout →</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="study-wrap">
+      <div class="study-hero">
+        <h1>🤖 AI Study Buddy</h1>
+        <p>
+          Ask any doubt in your language. Answers are tuned to your class level.
+          Use Listen to hear the reply, or Translate to English when you need
+          it.
+        </p>
+      </div>
+
+      <div class="study-panel">
+        <div class="study-grid">
+          <div>
+            <label for="studySubject">Subject</label>
+            <select id="studySubject"></select>
+          </div>
+          <div>
+            <label for="studyLanguage">Answer language</label>
+            <select id="studyLanguage">
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="ta">Tamil</option>
+              <option value="te">Telugu</option>
+              <option value="bn">Bengali</option>
+              <option value="mr">Marathi</option>
+              <option value="gu">Gujarati</option>
+              <option value="kn">Kannada</option>
+              <option value="ml">Malayalam</option>
+              <option value="pa">Punjabi</option>
+              <option value="ur">Urdu</option>
+              <option value="or">Odia</option>
+            </select>
+          </div>
+        </div>
+        <label for="studyQuestion">Your question</label>
+        <textarea
+          id="studyQuestion"
+          placeholder="e.g. What is photosynthesis? Explain fractions..."
+        ></textarea>
+        <div class="study-actions">
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="askBtn"
+            onclick="runAsk()"
+          >
+            Ask AI ✨
+          </button>
+          <button type="button" class="btn btn-ghost" onclick="clearQuestion()">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <div class="study-panel">
+        <label>Answer</label>
+        <div class="answer-box" id="answerBox">
+          Your explanation will appear here after you ask a question.
+        </div>
+        <div class="answer-toolbar">
+          <button
+            type="button"
+            class="btn btn-black btn-sm"
+            onclick="listenAnswer()"
+          >
+            🔊 Listen
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm"
+            id="translateBtn"
+            onclick="translateAnswer()"
+            style="display: none"
+          >
+            Translate to English
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm"
+            onclick="copyAnswer()"
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <div class="study-panel">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+          "
+        >
+          <label style="margin: 0">Recent questions</label>
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm"
+            onclick="clearHistoryBackend()"
+          >
+            Clear history
+          </button>
+        </div>
+        <div class="history-card" id="historyBox">
+          <p style="color: var(--gray); font-size: 0.88rem">Loading…</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/streak.js"></script>
+    <script>
+      requireLogin();
+
+      let lastAnswer = "";
+      let lastAnswerLang = "en";
+
+      async function loadSubjects() {
+        const sel = document.getElementById("studySubject");
+        try {
+          const me = await getMyProfile();
+          const sc = me.student_class || 5;
+          const data = await getSubjects(sc);
+          const subjects = data.subjects || ["General Knowledge"];
+          sel.innerHTML = subjects
+            .map((s) => `<option value="${s}">${s}</option>`)
+            .join("");
+        } catch {
+          sel.innerHTML =
+            '<option value="General Knowledge">General Knowledge</option><option value="Science">Science</option><option value="Mathematics">Mathematics</option><option value="English">English</option>';
+        }
+      }
+
+      let chatHistoryCache = [];
+
+      async function loadHistoryUi() {
+        const box = document.getElementById("historyBox");
+        try {
+          const rows = await getChatHistory();
+          chatHistoryCache = Array.isArray(rows) ? rows.slice(0, 40) : [];
+          if (!chatHistoryCache.length) {
+            box.innerHTML =
+              '<p style="color:var(--gray);font-size:0.88rem">No questions yet. Ask something above!</p>';
+            return;
+          }
+          box.innerHTML = chatHistoryCache
+            .map(
+              (h, i) => `
+            <div class="hist-row" data-idx="${i}">
+              <div class="hist-q">${escapeHtml((h.question || "").slice(0, 120))}${(h.question || "").length > 120 ? "…" : ""}</div>
+              <div class="hist-meta">${escapeHtml(h.subject)} · ${h.language || "en"} · ${new Date(h.timestamp).toLocaleString()}</div>
+            </div>`,
+            )
+            .join("");
+          box.querySelectorAll(".hist-row").forEach((row) => {
+            row.addEventListener("click", () => {
+              const i = parseInt(row.getAttribute("data-idx") || "-1", 10);
+              const h = chatHistoryCache[i];
+              if (!h) return;
+              document.getElementById("studyQuestion").value = h.question || "";
+              lastAnswer = h.answer || "";
+              lastAnswerLang = h.language || "en";
+              document.getElementById("answerBox").textContent = lastAnswer;
+              document.getElementById("studyLanguage").value = lastAnswerLang;
+              toggleTranslateBtn();
+              showToast("Loaded from history", "info");
+            });
+          });
+        } catch {
+          box.innerHTML =
+            '<p style="color:var(--gray)">Could not load history.</p>';
+        }
+      }
+
+      function escapeHtml(s) {
+        const d = document.createElement("div");
+        d.textContent = s;
+        return d.innerHTML;
+      }
+
+      async function runAsk() {
+        const q = document.getElementById("studyQuestion").value.trim();
+        const subject = document.getElementById("studySubject").value;
+        const language = document.getElementById("studyLanguage").value;
+        if (!q) {
+          showToast("Please type a question.", "error");
+          return;
+        }
+        const btn = document.getElementById("askBtn");
+        btn.disabled = true;
+        btn.textContent = "Thinking…";
+        document.getElementById("answerBox").textContent =
+          "Finding a clear answer for you…";
+        try {
+          const data = await askChat(q, subject, language);
+          if (!data) return;
+          lastAnswer = data.answer || "";
+          lastAnswerLang = language;
+          document.getElementById("answerBox").textContent =
+            lastAnswer || "(No text returned)";
+          toggleTranslateBtn();
+          if (typeof recordStudyActivity === "function") recordStudyActivity();
+          loadHistoryUi();
+          showToast("Answer ready!", "success");
+        } catch (e) {
+          document.getElementById("answerBox").textContent =
+            e.message || "Something went wrong.";
+          showToast(e.message || "Error", "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Ask AI ✨";
+        }
+      }
+
+      function toggleTranslateBtn() {
+        const btn = document.getElementById("translateBtn");
+        if (!btn) return;
+        btn.style.display = lastAnswerLang !== "en" ? "inline-flex" : "none";
+      }
+
+      function clearQuestion() {
+        document.getElementById("studyQuestion").value = "";
+      }
+
+      async function listenAnswer() {
+        if (!lastAnswer) {
+          showToast("Ask a question first.", "error");
+          return;
+        }
+        await speakText(lastAnswer, lastAnswerLang);
+      }
+
+      async function translateAnswer() {
+        if (!lastAnswer) return;
+        const btn = document.getElementById("translateBtn");
+        btn.disabled = true;
+        try {
+          const res = await translateLine(lastAnswer, "en", "auto");
+          if (!res.success) {
+            showToast(res.error || "Translation failed", "error");
+            return;
+          }
+          document.getElementById("answerBox").textContent = res.translated;
+          lastAnswer = res.translated;
+          lastAnswerLang = "en";
+          toggleTranslateBtn();
+          showToast("Translated to English", "success");
+        } catch {
+          showToast("Translation failed", "error");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function copyAnswer() {
+        if (!lastAnswer) {
+          showToast("Nothing to copy.", "error");
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(lastAnswer);
+          showToast("Copied!", "success");
+        } catch {
+          showToast("Copy not supported in this browser.", "error");
+        }
+      }
+
+      async function clearHistoryBackend() {
+        if (!confirm("Remove all your chat history from the server?")) return;
+        try {
+          await clearChatHistory();
+          lastAnswer = "";
+          document.getElementById("answerBox").textContent =
+            "Your explanation will appear here after you ask a question.";
+          loadHistoryUi();
+          showToast("History cleared", "success");
+        } catch {
+          showToast("Could not clear history", "error");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        await loadSubjects();
+        const me = await getMyProfile();
+        if (me.preferred_language) {
+          const el = document.getElementById("studyLanguage");
+          if (el) el.value = me.preferred_language;
+        }
+        await loadHistoryUi();
+        toggleTranslateBtn();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="sbG" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff6b1a"/>
+      <stop offset="0.55" stop-color="#ffa04a"/>
+      <stop offset="1" stop-color="#d94f08"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="url(#sbG)"/>
+  <!-- Open book (two pages) -->
+  <path fill="#fff" fill-opacity="0.95" d="M13 15.5c0-.8.7-1.5 1.5-1.5h7.5c.8 0 1.5.4 2 1 .5-.6 1.2-1 2-1H34c.8 0 1.5.7 1.5 1.5v17c0 .8-.7 1.5-1.5 1.5H26c-.8 0-1.5-.4-2-1-.5.6-1.2 1-2 1h-7.5c-.8 0-1.5-.7-1.5-1.5v-17z"/>
+  <path fill="#ff6b1a" fill-opacity="0.28" d="M24 14v21c.5-.6 1.2-1 2-1h7V15h-7c-.8 0-1.5.4-2 1z"/>
+  <!-- Spark dot -->
+  <circle cx="37" cy="11" r="2.2" fill="#fff">
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+</svg>

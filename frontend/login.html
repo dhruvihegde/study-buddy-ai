@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — StudyBuddy</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .auth-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+        position: relative;
+        z-index: 1;
+      }
+      .auth-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 920px;
+        width: 100%;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.12);
+        animation: slideUp 0.5s var(--ease);
+        border: 1.5px solid var(--border);
+      }
+      .auth-left {
+        background: var(--black);
+        padding: 3rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .auth-left::before {
+        content: "";
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        border: 60px solid rgba(255, 107, 26, 0.1);
+        right: -120px;
+        top: -120px;
+      }
+      .auth-left::after {
+        content: "";
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 40px solid rgba(255, 107, 26, 0.06);
+        right: 80px;
+        bottom: -80px;
+      }
+      .auth-brand {
+        font-family: "Syne", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+      }
+      .auth-brand span {
+        color: var(--orange);
+      }
+      .auth-left p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 1;
+      }
+      .perk-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        position: relative;
+        z-index: 1;
+      }
+      .perk {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.65rem 0.9rem;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.8);
+        transition: var(--transition);
+      }
+      .perk:hover {
+        background: rgba(255, 107, 26, 0.12);
+        border-color: rgba(255, 107, 26, 0.2);
+      }
+      .perk-ico {
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-sm);
+        background: rgba(255, 107, 26, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+      .auth-right {
+        background: var(--white);
+        padding: 3rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .auth-right h2 {
+        font-size: 1.9rem;
+        margin-bottom: 0.35rem;
+      }
+      .auth-right .sub {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 2rem;
+      }
+      .auth-foot {
+        margin-top: 1.5rem;
+        text-align: center;
+        font-size: 0.86rem;
+        color: var(--gray);
+      }
+      .auth-foot a {
+        color: var(--orange);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .auth-foot a:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 650px) {
+        .auth-wrap {
+          grid-template-columns: 1fr;
+        }
+        .auth-left {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="logo" aria-label="StudyBuddy home">
+        <span class="logo-mark" aria-hidden="true"
+          ><img
+            src="images/studybuddy-mark.svg"
+            width="42"
+            height="42"
+            alt=""
+        /></span>
+        <span class="logo-text"
+          >Study<span class="logo-accent">Buddy</span></span
+        >
+      </a>
+      <div class="nav-links">
+        <a
+          href="register.html"
+          class="btn btn-primary btn-sm"
+          data-i18n="nav.register"
+          >Register →</a
+        >
+      </div>
+    </nav>
+    <div class="auth-page">
+      <div class="auth-wrap">
+        <div class="auth-left">
+          <div class="auth-brand">
+            <span class="logo-mark" aria-hidden="true"
+              ><img
+                src="images/studybuddy-mark.svg"
+                width="38"
+                height="38"
+                alt=""
+            /></span>
+            <span class="logo-text"
+              >Study<span class="logo-accent">Buddy</span></span
+            >
+          </div>
+          <p>
+            Your personal AI tutor — teaches in your own language, any time,
+            anywhere.
+          </p>
+          <div class="perk-list">
+            <div class="perk">
+              <div class="perk-ico">📝</div>
+              Auto-Generated Quizzes
+            </div>
+            <div class="perk">
+              <div class="perk-ico">🌐</div>
+              12 Indian Languages
+            </div>
+            <div class="perk">
+              <div class="perk-ico">📊</div>
+              Progress Tracking
+            </div>
+            <div class="perk">
+              <div class="perk-ico">🔊</div>
+              Voice Answers
+            </div>
+            <div class="perk">
+              <div class="perk-ico">📚</div>
+              NCERT Class 1–10
+            </div>
+          </div>
+        </div>
+        <div class="auth-right">
+          <h2 data-i18n="login.title">Welcome Back! 👋</h2>
+          <p class="sub" data-i18n="login.sub">
+            Login to continue your learning journey
+          </p>
+          <div class="form-group">
+            <label data-i18n="login.lbl_user">Username</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Enter your username"
+              autocomplete="username"
+            />
+          </div>
+          <div class="form-group">
+            <label data-i18n="login.lbl_pass">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+          </div>
+          <button
+            class="btn btn-primary btn-full"
+            id="loginBtn"
+            onclick="handleLogin()"
+          >
+            <span data-i18n="login.btn">Login →</span>
+          </button>
+          <div class="divider">or</div>
+          <div class="auth-foot">
+            <span data-i18n="login.no_acct">Don't have an account?</span>
+            <a href="register.html" data-i18n="login.reg_link">Register here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="js/api.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>
